@@ -23,7 +23,8 @@ jobs:
           name: devenv
 
       - name: install devenv
-        run: nix profile add nixpkgs#devenv
+        # use the locked nixpkgs revision: the latest devenv may not be prebuilt
+        run: nix profile add "github:cachix/devenv-nixpkgs/$(jq -r .nodes.nixpkgs.locked.rev devenv.lock)#devenv"
 
       - name: Build CSS only
         run: devenv shell -- just build-css --minify
