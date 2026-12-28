@@ -17,11 +17,20 @@ jobs:
         with: 
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: use devenv binary cache
+        uses: cachix/cachix-action@v16
+        with:
+          name: devenv
+
+      - name: install devenv
+        run: nix profile add nixpkgs#devenv
+
       - name: Build CSS only
-        run: nix develop --command just build-css
+        run: devenv shell -- just build-css --minify
 
       - name: build
-        uses: shalzz/zola-deploy-action@master
+        # keep in step with the Zola version locked in devenv.lock
+        uses: shalzz/zola-deploy-action@v0.23.6
         env:
           PAGES_BRANCH: gh-pages
           TOKEN: ${{ secrets.GITHUB_TOKEN }}

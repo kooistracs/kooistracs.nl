@@ -28,3 +28,14 @@ content/readme.md
 
 # We will not need .envrc generated stuff
 .direnv/
+
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+
+# direnv
+.direnv
+
+# pre-commit
+.pre-commit-config.yaml
