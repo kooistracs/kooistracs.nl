@@ -1,4 +1,4 @@
-+++
-title = "Robust, resilient and secure solutions"
-template = "index.html"
-+++
+---
+title: "Robust, resilient and secure solutions"
+template: "index.html"
+---

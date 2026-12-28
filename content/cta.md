@@ -1,9 +1,9 @@
-+++
-title = "Ready to Build Your Next System?"
+---
+title: "Ready to Build Your Next System?"
 
-[extra]
-cta_button = "Get In Touch"
-+++
+extra:
+  cta_button: "Get In Touch"
+---
 
 I am a freelance system engineer focused on building high-performance backend systems using **Rust** and **Python**. With years of experience developing resilient systems, I bring robust, modern solutions to life.
 
